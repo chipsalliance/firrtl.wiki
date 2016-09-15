@@ -12,6 +12,6 @@ But... before you hit that green submit button, there are a few things that woul
 
 * Separate functional changes from style changes (make them two separate PR's)
 
-* Please assign a reviewer to your case: [@azidar](https://github.com/azidar), [@jackkoenig](https://github.com/jackkoenig), [@donggyukim](https://github.com/donggyukim), [@aswaterman](https://github.com/aswaterman).
+* Please assign a reviewer to your case: [@azidar](https://github.com/azidar), [@jackkoenig](https://github.com/jackkoenig), [@donggyukim](https://github.com/donggyukim).
 
 Thanks!!
