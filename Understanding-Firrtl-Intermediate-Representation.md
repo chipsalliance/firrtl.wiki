@@ -1,9 +1,8 @@
-# Transform Writing Manual
+This page describes common FirrtlNodes found in [firrtl/src/main/scala/firrtl/ir/IR.scala](https://github.com/ucb-bar/firrtl/blob/master/src/main/scala/firrtl/ir/IR.scala).
 
-# Understanding the Firrtl Datastructure
+For more detail on components not mentioned here, please refer to [firrtl/src/main/scala/firrtl/ir/IR.scala](https://github.com/ucb-bar/firrtl/blob/master/spec/spec.pdf)
 
-This page describes the common FirrtlNodes. Its implementation can be found in [firrtl/src/main/scala/firrtl/ir/IR.scala](https://github.com/ucb-bar/firrtl/blob/master/src/main/scala/firrtl/ir/IR.scala). For more detail please refer to [firrtl/src/main/scala/firrtl/ir/IR.scala](https://github.com/ucb-bar/firrtl/blob/master/spec/spec.pdf)
-
+## Overview
 The Firrtl datastructure is an AST (abstract syntax tree) describing a digital circuit, with a corresponding concrete syntax that is human-readable. The following examples show examples of concrete syntax parsed into the Firrtl AST.
 
 Many Firrtl nodes contain an `info: Info` field, which the parser can either insert file information like line number and column number, or insert a `NoInfo` token. For clarity and simplicity, the following examples will all insert a `NoInfo` token.
@@ -90,14 +89,14 @@ A register declaration, containing a name, type, clock signal, reset signal, and
 ```scala
 DefRegister(info: Info, name: String, tpe: Type, clock: Expression, reset: Expression, init: Expression)
 ```
-### DefRegister
 ### DefMemory
 ### DefNode
 ### Connect
 ### IsInvalid
 ### EmptyStmt
 
-After parsing, we return a in-memory datastructure consisting of the following Scala case classes (defined in [firrtl/src/main/scala/firrtl/ir/IR.scala](https://github.com/ucb-bar/firrtl/blob/master/src/main/scala/firrtl/ir/IR.scala):
+## Examples
+
 `Circuit(info: Info, modules: Seq[DefModule], main: String)`
 `Module(info: Info, name: String, ports: Seq[Port], body: Stmt)`
 `Port(info: Info, name: String, direction: Direction, tpe: Type)`
@@ -108,31 +107,3 @@ After parsing, we return a in-memory datastructure consisting of the following S
 ```
 Circuit(NoInfo, Seq(Module(NoInfo, Seq(Port(NoInfo, )), "Adder")
 ```
-
-## Traversing a Circuit
-
-### The map function
-
-### Pre-order traversal
-
-### Post-order traversal
-
-### A simple example
-
-## Basic Compiler Description
-
-## Stages of Compilation
-
-## Common Idioms
-
-Adding a node
-Deleting a node
-Add a Primop
-Swap a statement
-Map
-
-## Adding a Custom Transform
-
-## Useful Utilities
-
-##
