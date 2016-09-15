@@ -6,9 +6,9 @@ But... before you hit that green submit button, there are a few things that woul
 
 * Small PR => Easy to understand PR => Fast to review PR => Happy Reviewer :)
 
-* Bugfix must be accompanied with a corresponding test case demonstrating the bug (and it must pass).
+* Bugfix should be accompanied with a corresponding test case demonstrating the bug (and it must pass).
 
-* Feature addition must be accompanied with a suite of tests
+* Feature addition should be accompanied with a suite of tests
 
 * Separate functional changes from style changes (make them two separate PR's)
 
