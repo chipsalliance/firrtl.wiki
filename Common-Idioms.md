@@ -3,15 +3,51 @@ Please make sure you've read [Understanding] and [Traversing a Circuit](https://
 ### Adding a statement
 Suppose we want to write a pass that splits nested DoPrim expressions, thus transforming this:
 ```
-o <= add(x, add(y, z))
+circuit Top:
+  module Top :
+  input x: UInt<3>
+  input y: UInt<3>
+  input z: UInt<3>
+  output o: UInt<3>
+  o <= add(x, add(y, z))
 ```
 into this:
 ```
-node GEN_1 = add(y, z)
-o <= add(x, GEN_1)
+circuit Top:
+  module Top :
+  input x: UInt<3>
+  input y: UInt<3>
+  input z: UInt<3>
+  output o: UInt<3>
+  node GEN_1 = add(y, z)
+  o <= add(x, GEN_1)
 ```
 
 ```scala
+/** Run splitM on every module **/
+def run(c: Circuit): Circuit = c.copy(modules = c.modules map(splitM(_)))
+
+/** Run splitS on the body of every module **/
+def splitM(m: DefModule): DefModule = m map splitS(Namespace(m))
+
+/** Run splitE on all children Expressions.
+  * If stmts contain extra statements, return a Block containing them and 
+  *    the new statement; otherwise, return the new statement. */
+def splitS(namespace: Namespace)(s: Statement): Statement = {
+  val block = mutable.ArrayBuffer[Statement]()
+  s match {
+    case s: HasInfo => 
+      val newStmt = s map splitE(block, namespace, s.info)
+      block.length match {
+        case 0 => newStmt
+        case _ => Block(block.toSeq :+ newStmt)
+      }
+    case s => s map splitS(namespace)
+}
+
+/** Run splitE on all children expressions.
+  * If e is a DoPrim, add a new DefNode to block and return reference to
+  * the DefNode; otherwise return e.*/
 def splitE(block: mutable.ArrayBuffer[Statement], namespace: Namespace, 
            info: Info)(e: Expression): Expression = e map splitE(block, namespace, info) match {
   case e: DoPrim =>
@@ -20,14 +56,6 @@ def splitE(block: mutable.ArrayBuffer[Statement], namespace: Namespace,
     Ref(newName)
   case _ => e
 }
-def splitS(namespace: Namespace)(s: Statement): Statement = {
-  val stmts = mutable.ArrayBuffer[Statement]()
-  s match {
-    case s: HasInfo => s map splitE(stmts, namespace, s.info)
-    case s => s map splitS(namespace)
-}
-def splitM(m: DefModule): DefModule = m map splitS(Namespace(m))
-def run(c: Circuit): Circuit = c.copy(modules = c.modules map(splitM(_)))
 ```
 ### Deleting a node
 
