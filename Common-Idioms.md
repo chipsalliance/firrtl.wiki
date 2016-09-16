@@ -117,7 +117,7 @@ object Inliner extends Pass {
 ```
 
 ### Add a Primop
-Would this be useful? Let (@azidar)[https://github.com/azidar] know by submitting an issue!
+Would this be useful? Let [@azidar](https://github.com/azidar) know by submitting an issue!
 
 ### Swap a statement
-Would this be useful? Let (@azidar)[https://github.com/azidar] know by submitting an issue!
+Would this be useful? Let [@azidar](https://github.com/azidar) know by submitting an issue!
