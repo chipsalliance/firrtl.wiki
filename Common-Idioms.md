@@ -1,4 +1,4 @@
-Please make sure you've read [Understanding] and [Traversing a Circuit](https://github.com/ucb-bar/firrtl/wiki/Traversing-a-Circuit) before continuing.
+Please make sure you've read [Understanding Firrtl Intermediate Representation](https://github.com/ucb-bar/firrtl/wiki/Understanding-Firrtl-Intermediate-Representation) and [Traversing a Circuit](https://github.com/ucb-bar/firrtl/wiki/Traversing-a-Circuit) before continuing.
 
 ### Adding statements
 Suppose we want to write a pass that splits nested DoPrim expressions, thus transforming this:
