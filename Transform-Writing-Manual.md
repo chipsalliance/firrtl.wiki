@@ -9,7 +9,7 @@ Before writing a transform, please be sure to go through, in detail, the followi
 
 While writing a transform, the following pages will likely save you a lot of pain and confusion:
 
-* [Common Idioms](https://github.com/ucb-bar/firrtl/wiki/Common-Idioms)
+* [Common Pass Idioms](https://github.com/ucb-bar/firrtl/wiki/Common-Pass-Idioms)
 
 * [Useful Utilities](https://github.com/ucb-bar/firrtl/wiki/Useful-Utilities)
 
