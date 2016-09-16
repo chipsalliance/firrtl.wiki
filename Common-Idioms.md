@@ -23,7 +23,7 @@ circuit Top:
   o <= add(x, GEN_1)
 ```
 
-We first need to traverse the AST to every Statement and Expression. Then, when we see a DoPrim, we need to add a new DefNode to the module's body and insert a reference to that DefNode in place of the DoPrim. The code below implements this (and preserves the Info token). Note that `Namespace` is a utility function located in (Utils.scala)[https://github.com/ucb-bar/firrtl/blob/master/src/main/scala/firrtl/Utils.scala].
+We first need to traverse the AST to every Statement and Expression. Then, when we see a DoPrim, we need to add a new DefNode to the module's body and insert a reference to that DefNode in place of the DoPrim. The code below implements this (and preserves the Info token). Note that `Namespace` is a utility function located in (Namespace.scala)[https://github.com/ucb-bar/firrtl/blob/master/src/main/scala/firrtl/Namespace.scala].
 
 ```scala
 object Splitter extends Pass {
@@ -81,6 +81,8 @@ circuit Top:
   o <= add(x, UInt(1))
 ```
 
+We first need to traverse the AST to every Statement and Expression. Then, when we see a DefNode pointing to a Literal, we need to store it into a hashmap and return an EmptyStmt (thus deleting that DefNode). Then, whenever we see a reference to the deleted DefNode, we must insert the corresponding Literal.
+
 ```scala
 object Inliner extends Pass {
   def name = "Inliner!"
@@ -115,5 +117,7 @@ object Inliner extends Pass {
 ```
 
 ### Add a Primop
+Would this be useful? Let (@azidar)[https://github.com/azidar] know by submitting an issue!
 
 ### Swap a statement
+Would this be useful? Let (@azidar)[https://github.com/azidar] know by submitting an issue!
