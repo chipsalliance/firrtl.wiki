@@ -1,6 +1,6 @@
 Welcome to the firrtl wiki!
 
-# Installation Instructions
+### Installation Instructions
 see [README](https://github.com/ucb-bar/firrtl/blob/master/README.md)
 
 ### Other Information
@@ -11,4 +11,7 @@ see [README](https://github.com/ucb-bar/firrtl/blob/master/README.md)
  - [Transform Writing Manual](transform-writing-manual)
  - [Traversing a circuit](traversing-a-circuit)
  - [Understanding Firrtl Intermediate Representation](Understanding-Firrtl-Intermediate-Representation)
- -
+
+### Developing with IntelliJ 
+
+ - [IntelliJ](IntelliJ)
