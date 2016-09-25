@@ -48,6 +48,11 @@ def f(x: String): String = x + x  // repeated declaration for clarity
 val t = s.map(f)
 println(t) // Seq("aa", "bb", "cc")
 ```
+```
+     Seq
+ /    |    \
+"aa" "bb" "cc"
+```
 
 #### Understanding Firrtl's map
 
@@ -65,7 +70,7 @@ If we have a function `f` that takes an `Expression` argument and returns a new 
 f(UIntValue)    f(UIntValue)
 ```
 
-Sometimes IR nodes have children of multiple types. For example, `Conditionally` has both `Expression` and `Statement` children. In this case, the map will only apply its function to the children whose type matches the function's input argument type:
+Sometimes IR nodes have children of multiple types. For example, `Conditionally` has both `Expression` and `Statement` children. In this case, the map will only apply its function to the children whose type matches the function's argument type (and return value type):
 ```scala
 val c = Conditionally(info, e, s1, s2) // e: Expression, s1, s2: Statement, info: FileInfo
 def fExp(e: Expression): Expression = ...
@@ -82,6 +87,40 @@ c map fStmt // equivalent to c.map(fStmt)
 
 ### Pre-order traversal
 
+To traverse a Firrtl tree, we use `map` to write recursive functions which visit every child of every node we care about.
+
+Suppose we want to collect the names of every register declared in the design; we know this requires visiting every `Statement`. However, some `Statement` nodes can have children `Statement`. Thus, we need to write a function that will both check if its input argument is a `DefRegister` and, if not, will recursively apply `f` to all `Statement` children of its input argument:
+
+The following function, `f`, is similar to our described function yet it takes two arguments: a mutable hashset of register names, and a `Statement`. Using function currying, we can pass only the first argument to return a new function with the desired type signature (`Statement=>Statement`):
+
+```scala
+def f(regNames: mutable.HashSet[String]())(s: Statement): Statement = s match {
+  // If register, add name to regNames
+  case r: DefRegister =>
+    regNames += r.name
+    r // Return argument unchanged (ok because DefRegister has no Statement children)
+  // If not, apply f(regNames) to all children Statement
+  case _ => s map f(regNames) // Note that f(regNames) is of type Statement=>Statement
+}
+```
+
+This pattern is very common in Firrtl, and is called "pre-order traversal" because the recursive function matches on the original IR node before recursively applying to its children nodes.
+
 ### Post-order traversal
 
-### A simple example
+We can write the previous example in a "post-order traversal" as follows:
+
+```scala
+def f(regNames: mutable.HashSet[String]())(s: Statement): Statement = 
+  // Not we immediately recurse to the children nodes, then match
+  s map f(regName) match {
+    // If register, add name to regNames
+    case r: DefRegister =>
+      regNames += r.name
+      r // Return argument unchanged (ok because DefRegister has no Statement children)
+    // If not, return s
+    case _ => s // Note that all Statement children of s have had f(regNames) already applied
+  }
+```
+
+While the traversal ordering is different between these two examples, it makes no difference for this use case (and many others). However, it is an important tool to keep in your back pocket for when the traversal ordering matters.
