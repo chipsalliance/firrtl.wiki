@@ -7,6 +7,7 @@ Required installation:
 Then run:
 
 ```
+> sbt assembly
 > ./utils/bin/firrtl-profiling -i <testcase>.fir -o dump.v //Creates output.hprof
 > stackcollapse-hprof output.hprof > output-folded.txt
 > flamegraph.pl output-folded.txt > output.svg
