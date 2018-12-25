@@ -1,4 +1,4 @@
-Welcome to the firrtl wiki!
+Welcome to the FIRRTL wiki!
 
 ### Installation Instructions
 see [README](https://github.com/ucb-bar/firrtl/blob/master/README.md)
