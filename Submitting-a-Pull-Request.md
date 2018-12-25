@@ -1,6 +1,6 @@
 So, you want to submit a pull request (PR), eh? Awesome. You are awesome. High five. 
 
-But... before you hit that green submit button, there are a few things that would be great to adhere to:
+Before you hit that green submit button, there are a few things that would be great to adhere to:
 
 ## Guidelines
 
