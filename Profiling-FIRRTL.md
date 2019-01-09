@@ -19,7 +19,8 @@ You get pretty graphs like this:
 
 ![](http://www.brendangregg.com/FlameGraphs/cpu-bash-flamegraph.svg)
 
-## background
+## Some hints for applying the above to some other project
+
 Firrtl already has assembly built in. If you want to create add assembly to some other project you need to add lines to your build.sbt file.
 Here is an example of what you have to add to the treadle projects `build.sbt` file to support assembly in treadle.
 ```
@@ -35,7 +36,7 @@ assemblyOutputPath in assembly := file("./utils/bin/treadle.jar")
 ```
 
 In the above example the command `firrtl-profiling` is just a script that has been created to invoke the desired options on the jar created by assembly.
-Here is an example of a similar file created in order to generate a flame graph for a regression test that is defined in a scala `object Regression`
+Here is an example of a similar file created in order to generate a flame graph for a regression test that is defined in a scala `object Regression`, so I added a `treadle.profiling` shell script with the necessary options
 
 ```shell
 #!/bin/bash
